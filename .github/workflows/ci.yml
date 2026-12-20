@@ -9,19 +9,14 @@ on:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        # n8n-workflow (devDep) pulls isolated-vm@^6 which requires Node >=22.
-        # The published node stays Node 20 compatible at runtime (n8n-workflow is a peerDep,
-        # isolated-vm is not in the runtime tree) — only the dev/test toolchain needs >=22.
-        node-version: ['22', '24']
+    # The development host loads isolated-vm 7 during installation.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Set up Node.js 24 for the development host
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: '24'
 
       - name: Install dependencies
         run: npm ci
@@ -37,3 +32,24 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Set up Node.js 22 for runtime checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+
+      - name: Load the built node and credentials on Node.js 22
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const { n8n } = require('./package.json');
+          const { StudioMeyerMemory, buildToolCall } = require('./' + n8n.nodes[0]);
+          const { StudioMeyerMemoryApi } = require('./' + n8n.credentials[0]);
+          assert.equal(new StudioMeyerMemory().description.name, 'studioMeyerMemory');
+          assert.equal(new StudioMeyerMemoryApi().name, 'studioMeyerMemoryApi');
+          const query = 'test query';
+          const call = buildToolCall('memory', 'search', (key, fallback) => key === 'query' ? query : fallback);
+          assert.equal(call.tool, 'nex_search');
+          assert.equal(call.args.query, query);
+          JS
+          npm test

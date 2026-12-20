@@ -170,10 +170,14 @@ Free tier is **200 free credits** activated by one click inside the portal at [s
 
 ## Development
 
+Use Node.js 24 to install the development dependencies, build and publish.
+CI also loads the compiled node and credentials and runs the test suite on
+Node.js 22. In production, the n8n host supplies the `n8n-workflow` peer.
+
 ```bash
 git clone https://github.com/studiomeyer-io/n8n-nodes-studiomeyer-memory
 cd n8n-nodes-studiomeyer-memory
-npm install
+npm ci
 npm run build
 npm test
 ```
