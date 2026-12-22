@@ -114,14 +114,14 @@ describe('prepareCallSession', () => {
 			).toThrow(/API key missing/i);
 		});
 
-		it('points API-key users at the portal/api URL (not the stale dashboard URL)', () => {
+		it('points API-key users to the Memory portal', () => {
 			let caught: Error | undefined;
 			try {
 				prepareCallSession(makeContext(), { ...baseCreds, apiKey: '' });
 			} catch (err) {
 				caught = err as Error;
 			}
-			expect(caught?.message).toMatch(/studiomeyer\.io\/portal\/api/);
+			expect(caught?.message).toContain('https://studiomeyer.io/en/portal/memory');
 			expect(caught?.message).not.toMatch(/dashboard\/keys/);
 		});
 

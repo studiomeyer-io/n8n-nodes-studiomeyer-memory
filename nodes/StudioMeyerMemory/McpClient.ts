@@ -44,7 +44,7 @@ function resolveBearerToken(
 				message:
 					credentials.authMode === 'oauth2'
 						? 'OAuth access token missing. Re-authenticate the credential.'
-						: 'API key missing. Paste a key from https://studiomeyer.io/portal/api.',
+						: 'API key missing. Paste a key from https://studiomeyer.io/en/portal/memory.',
 			},
 			{ itemIndex },
 		);

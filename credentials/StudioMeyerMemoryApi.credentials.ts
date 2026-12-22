@@ -9,8 +9,8 @@ import {
  * StudioMeyer Memory API credentials.
  *
  * Two auth modes:
- *   - apiKey: paste a key from the dashboard (simple, fastest path)
- *   - oauth2: browser-based OAuth 2.1 + PKCE flow (no copy-paste, ~30 seconds)
+ *   - apiKey: paste a key from the Memory portal
+ *   - oauth2: paste an access token issued through a PKCE flow
  *
  * Both target the same MCP endpoint at memory.studiomeyer.io/mcp.
  * Self-hosted deployments override `baseUrl` (e.g. https://memory.example.com).
@@ -21,7 +21,7 @@ export class StudioMeyerMemoryApi implements ICredentialType {
 	displayName = 'StudioMeyer Memory API';
 
 	// eslint-disable-next-line n8n-nodes-base/cred-class-field-documentation-url-miscased
-	documentationUrl = 'https://studiomeyer.io/services/memory';
+	documentationUrl = 'https://studiomeyer.io/en/services/memory';
 
 	icon = 'file:studiomeyer.svg' as const;
 
@@ -46,7 +46,7 @@ export class StudioMeyerMemoryApi implements ICredentialType {
 			],
 			default: 'apiKey',
 			description:
-				'API Key is the recommended path. Paste a key from your StudioMeyer portal. OAuth 2.1 accepts a pre-issued access token (full browser-based PKCE flow ships in v0.2 as a dedicated n8n OAuth2 credential type).',
+				'Choose API Key to use a key from the Memory portal or OAuth 2.1 to paste a pre-issued access token.',
 		},
 		{
 			displayName: 'API Key',
@@ -54,9 +54,9 @@ export class StudioMeyerMemoryApi implements ICredentialType {
 			type: 'string',
 			typeOptions: { password: true },
 			default: '',
-			placeholder: 'sk_live_...',
+			placeholder: 'Memory API key',
 			description:
-				'Sign in at https://studiomeyer.io/portal/login (Google / GitHub / Discord / magic link), then click "Free Memory testen" in the portal. You get an API key with 200 free credits, no credit card. Copy the key from https://studiomeyer.io/portal/api.',
+				'Sign in at https://studiomeyer.io/en/portal/memory and create a Memory API key for your account. Paste it here.',
 			displayOptions: { show: { authMode: ['apiKey'] } },
 		},
 		{
@@ -66,7 +66,7 @@ export class StudioMeyerMemoryApi implements ICredentialType {
 			typeOptions: { password: true },
 			default: '',
 			description:
-				'Pre-issued OAuth 2.1 access token. Obtain via the OAuth discovery endpoint at memory.studiomeyer.io/.well-known/oauth-authorization-server and a PKCE flow against /authorize and /token. For most users prefer API Key. Full in-credential browser flow ships in v0.2.',
+				'Paste an OAuth 2.1 access token issued through a PKCE flow. See https://memory.studiomeyer.io/.well-known/oauth-authorization-server for the endpoints.',
 			displayOptions: { show: { authMode: ['oauth2'] } },
 		},
 		{
