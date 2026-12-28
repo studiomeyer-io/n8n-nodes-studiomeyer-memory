@@ -57,10 +57,10 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.13",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "eslint": "^10.17.0",
     "eslint-plugin-n8n-nodes-base": "^2.0.0",
-    "n8n-workflow": "^2.50.13",
+    "n8n-workflow": "^2.50.15",
     "prettier": "^3.10.3",
     "typescript": "^5.7.2",
     "vitest": "^4.1.11"
