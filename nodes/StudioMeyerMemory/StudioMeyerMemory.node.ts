@@ -38,7 +38,7 @@ export class StudioMeyerMemory implements INodeType {
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
 		description:
-			'Long-term AI memory with knowledge graph, semantic search, entity tracking, and session continuity. Powered by StudioMeyer Memory.',
+			'A brain for your AI. StudioMeyer Memory connects projects, people and decisions and catches contradictions.',
 		defaults: { name: 'StudioMeyer Memory' },
 		// String literals avoid the runtime-vs-type ambiguity of NodeConnectionType
 		// while remaining accepted by the n8n loader (verified against

@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-studiomeyer-memory",
-  "version": "0.1.4",
-  "description": "Use StudioMeyer Memory in n8n to search a knowledge graph, store facts and resume sessions across workflows. Available MCP tools depend on your profile and permissions.",
+  "version": "0.1.5",
+  "description": "A brain for your AI in n8n. StudioMeyer Memory connects projects, people and decisions and catches contradictions.",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

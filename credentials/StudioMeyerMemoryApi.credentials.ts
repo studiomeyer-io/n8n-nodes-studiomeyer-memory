@@ -12,7 +12,7 @@ import {
  *   - apiKey: paste a key from the Memory portal
  *   - oauth2: paste an access token issued through a PKCE flow
  *
- * Both target the same MCP endpoint at memory.studiomeyer.io/mcp.
+ * Both target the same hosted MCP endpoint at memory.studiomeyer.io/mcp-base.
  * Self-hosted deployments override `baseUrl` (e.g. https://memory.example.com).
  */
 export class StudioMeyerMemoryApi implements ICredentialType {
