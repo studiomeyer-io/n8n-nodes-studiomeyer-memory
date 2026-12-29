@@ -6,27 +6,39 @@ import {
 } from '../nodes/StudioMeyerMemory/McpClient';
 
 describe('buildMcpEndpoint', () => {
-	it('appends /mcp when missing', () => {
+	it('appends /mcp-base to the hosted default when missing', () => {
 		expect(buildMcpEndpoint('https://memory.studiomeyer.io').href).toBe(
-			'https://memory.studiomeyer.io/mcp',
+			'https://memory.studiomeyer.io/mcp-base',
 		);
 	});
 
 	it('strips trailing slash before appending', () => {
 		expect(buildMcpEndpoint('https://memory.studiomeyer.io/').href).toBe(
-			'https://memory.studiomeyer.io/mcp',
+			'https://memory.studiomeyer.io/mcp-base',
 		);
 	});
 
 	it('strips multiple trailing slashes', () => {
 		expect(buildMcpEndpoint('https://memory.studiomeyer.io///').href).toBe(
-			'https://memory.studiomeyer.io/mcp',
+			'https://memory.studiomeyer.io/mcp-base',
 		);
 	});
 
 	it('does not double-append when /mcp already present', () => {
 		expect(buildMcpEndpoint('https://memory.studiomeyer.io/mcp').href).toBe(
 			'https://memory.studiomeyer.io/mcp',
+		);
+	});
+
+	it('does not double-append when hosted /mcp-base is already present', () => {
+		expect(buildMcpEndpoint('https://memory.studiomeyer.io/mcp-base/').href).toBe(
+			'https://memory.studiomeyer.io/mcp-base',
+		);
+	});
+
+	it('appends /mcp for self-hosted servers', () => {
+		expect(buildMcpEndpoint('https://memory.example.com').href).toBe(
+			'https://memory.example.com/mcp',
 		);
 	});
 
@@ -93,7 +105,7 @@ describe('buildMcpEndpoint', () => {
 
 		it('allows public hostnames', () => {
 			expect(buildMcpEndpoint('https://memory.studiomeyer.io').href).toBe(
-				'https://memory.studiomeyer.io/mcp',
+				'https://memory.studiomeyer.io/mcp-base',
 			);
 			expect(buildMcpEndpoint('https://example.com').href).toBe(
 				'https://example.com/mcp',

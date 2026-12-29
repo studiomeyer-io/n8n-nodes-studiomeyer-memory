@@ -33,9 +33,9 @@ const baseCreds: Creds = {
 };
 
 describe('prepareCallSession', () => {
-	it('resolves the /mcp endpoint and apiKey bearer', () => {
+	it('resolves the /mcp-base endpoint and apiKey bearer', () => {
 		const session = prepareCallSession(makeContext(), baseCreds);
-		expect(session.url.href).toBe('https://memory.studiomeyer.io/mcp');
+		expect(session.url.href).toBe('https://memory.studiomeyer.io/mcp-base');
 		expect(session.bearer).toBe('sk_live_test');
 	});
 

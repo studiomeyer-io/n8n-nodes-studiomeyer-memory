@@ -120,7 +120,8 @@ function isPrivateOrLoopbackHostname(hostname: string): boolean {
  *   - SSRF via private/loopback hostnames (127.x, 169.254.x AWS metadata,
  *     RFC1918 ranges, ::1, fc00::/7, fe80::/10) unless explicitly allowed
  *
- * Tolerates trailing slashes and an existing /mcp suffix.
+ * Tolerates trailing slashes and an existing endpoint suffix.
+ * The hosted default uses /mcp-base; self-hosted servers keep /mcp.
  */
 export function buildMcpEndpoint(
 	baseUrl: string,
@@ -131,7 +132,14 @@ export function buildMcpEndpoint(
 	}
 
 	const trimmed = baseUrl.trim().replace(/\/+$/, '');
-	const withMcp = /\/mcp$/i.test(trimmed) ? trimmed : `${trimmed}/mcp`;
+	let withMcp: string;
+	if (/^https:\/\/memory\.studiomeyer\.io\/mcp-base$/i.test(trimmed)) {
+		withMcp = trimmed;
+	} else if (trimmed.toLowerCase() === 'https://memory.studiomeyer.io') {
+		withMcp = `${trimmed}/mcp-base`;
+	} else {
+		withMcp = /\/mcp$/i.test(trimmed) ? trimmed : `${trimmed}/mcp`;
+	}
 
 	let url: URL;
 	try {

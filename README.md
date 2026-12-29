@@ -15,7 +15,7 @@
 ![GitHub stars](https://img.shields.io/github/stars/studiomeyer-io/n8n-nodes-studiomeyer-memory?style=flat-square&color=ffd700&logo=github&label=stars)
 <!-- /badges -->
 
-Give your n8n workflows long-term memory. [StudioMeyer Memory](https://studiomeyer.io/en/services/memory) lets agents search a knowledge graph, record facts and resume sessions across runs.
+A brain for your AI in n8n. [StudioMeyer Memory](https://studiomeyer.io/en/services/memory) connects projects, people and decisions and catches contradictions. Agents can search the knowledge graph, record facts and resume sessions across runs.
 
 [![npm version](https://img.shields.io/npm/v/n8n-nodes-studiomeyer-memory)](https://www.npmjs.com/package/n8n-nodes-studiomeyer-memory)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@ n8n's built-in memory options (Postgres, Redis, Motorhead) handle short-term con
 - **Confidence + decay** so old contradicted facts fade automatically
 - **Multi-tenant on our own Postgres in the EU** - DSGVO-compliant by default
 
-The community node connects n8n to the hosted MCP endpoint at `https://memory.studiomeyer.io/mcp`. Choose a resource and operation in n8n. The MCP tools available to your workflow depend on your profile and permissions.
+The community node connects n8n to the hosted MCP endpoint at `https://memory.studiomeyer.io/mcp-base`. Choose a resource and operation in n8n. The MCP tools available to your workflow depend on your plan, profile and permissions: core tools on Free, more on Pro and Max.
 
 ## Why this matters
 
@@ -125,7 +125,7 @@ Two modes, same endpoint:
 - **API Key** (default). Paste the key from your [Memory portal](https://studiomeyer.io/en/portal/memory).
 - **OAuth 2.1 Access Token**. Paste an access token issued through a PKCE flow. See the [OAuth discovery document](https://memory.studiomeyer.io/.well-known/oauth-authorization-server) for the authorization and token endpoints.
 
-Leave **Server URL** at `https://memory.studiomeyer.io` for both modes. The node appends `/mcp`.
+Leave **Server URL** at `https://memory.studiomeyer.io` for both modes. The node connects to `https://memory.studiomeyer.io/mcp-base`. For self-hosted servers, the node appends `/mcp`.
 
 ## Recipes
 
@@ -160,21 +160,17 @@ Telegram Trigger
 
 ## Pricing
 
-[Memory pricing](https://studiomeyer.io/en/services/memory#pricing) applies to new subscriptions. Existing subscriptions and lifetime licenses keep their terms.
+StudioMeyer Memory plans: Free, Pro and Max. Team and Custom are available on request. You get core tools on Free, more on Pro and Max.
 
-| Plan | Monthly price | Requests per day | Entities | Active facts | Active learnings |
-|---|---:|---:|---:|---:|---:|
-| Free | €0 | 5,000 | 100 | 500 | 1,000 |
-| Pro | €19 | 50,000 | 1,000 | 10,000 | 25,000 |
-| Team | €59 | Unlimited | Unlimited | Unlimited | Unlimited |
+Details: [plans and pricing](https://studiomeyer.io/en/services/memory#pricing). These plans apply to new subscriptions. Existing subscriptions and lifetime licenses keep their terms.
 
-Custom pricing is available on request. All clients on one account share the default limit of 60 MCP requests per minute, including Team. Connection setup and tool discovery also count. Allow for these requests when you estimate daily usage.
+All clients on one account share the default limit of 60 MCP requests per minute, including Team. Connection setup and tool discovery also count. Allow for these requests when you estimate daily usage.
 
 **Hosting.** The node and its tests are MIT-licensed. StudioMeyer hosts the Memory server and primary database at Hetzner in Nuremberg, Germany.
 
 ## Roadmap
 
-- **v0.1** (current, latest published v0.1.4): Memory / Entity / Session / Insight resources, API Key auth, OAuth 2.1 access token (paste a pre-issued token from a PKCE flow). The v0.1.1 - v0.1.4 patch line covers documentation hot-fixes (portal links and signup instructions) plus a robustness pass in v0.1.4 (errors carry the failing `itemIndex`, richer `continueOnFail` output, 97 unit tests).
+- **v0.1** (current, latest published v0.1.5): Memory / Entity / Session / Insight resources, API Key auth, OAuth 2.1 access token (paste a pre-issued token from a PKCE flow). The v0.1.1 - v0.1.4 patch line covers documentation hot-fixes (portal links and signup instructions) plus a robustness pass in v0.1.4 (errors carry the failing `itemIndex`, richer `continueOnFail` output, 97 unit tests). v0.1.5 updates the product and plan descriptions and switches the hosted connection to `/mcp-base`.
 - **v0.2**: AI-Agent Memory Sub-Node (drops directly into the n8n AI Agent's Memory slot, replacing Postgres / Redis / Motorhead). Dedicated n8n OAuth2 credential type with full browser-based PKCE flow. **Bundle `@modelcontextprotocol/sdk` into the published artifact** to satisfy the n8n Verified Community Nodes "Zero Runtime Dependencies" requirement (deadline was 1 May 2026 - the v0.1.x line is shipped as an Unverified community node; Verified-status submission ships with v0.2 once SDK bundling lands and is smoke-tested).
 - **v0.3**: Streaming support for long search results, batch operations
 - **v0.4**: Workflow templates published to n8n.io marketplace
@@ -218,6 +214,6 @@ MIT - see [LICENSE](LICENSE).
 
 - [Memory product page](https://studiomeyer.io/en/services/memory)
 - [Live demo (3D knowledge graph)](https://studiomeyer.io/services/memory/demo)
-- [MCP endpoint](https://memory.studiomeyer.io/mcp)
+- [MCP endpoint](https://memory.studiomeyer.io/mcp-base)
 - [GitHub](https://github.com/studiomeyer-io/n8n-nodes-studiomeyer-memory)
 - [npm](https://www.npmjs.com/package/n8n-nodes-studiomeyer-memory)
