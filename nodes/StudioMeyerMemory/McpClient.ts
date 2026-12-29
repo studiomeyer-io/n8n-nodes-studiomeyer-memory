@@ -132,14 +132,10 @@ export function buildMcpEndpoint(
 	}
 
 	const trimmed = baseUrl.trim().replace(/\/+$/, '');
-	let withMcp: string;
-	if (/^https:\/\/memory\.studiomeyer\.io\/mcp-base$/i.test(trimmed)) {
-		withMcp = trimmed;
-	} else if (trimmed.toLowerCase() === 'https://memory.studiomeyer.io') {
-		withMcp = `${trimmed}/mcp-base`;
-	} else {
-		withMcp = /\/mcp$/i.test(trimmed) ? trimmed : `${trimmed}/mcp`;
-	}
+	const hosted = trimmed.toLowerCase() === 'https://memory.studiomeyer.io';
+	const withMcp = /\/mcp(-base)?$/i.test(trimmed)
+		? trimmed
+		: `${trimmed}${hosted ? '/mcp-base' : '/mcp'}`;
 
 	let url: URL;
 	try {

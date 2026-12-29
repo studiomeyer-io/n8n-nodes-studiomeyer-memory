@@ -39,19 +39,19 @@ n8n's built-in memory options (Postgres, Redis, Motorhead) handle short-term con
 - **Confidence + decay** so old contradicted facts fade automatically
 - **Multi-tenant on our own Postgres in the EU** - DSGVO-compliant by default
 
-The community node connects n8n to the hosted MCP endpoint at `https://memory.studiomeyer.io/mcp-base`. Choose a resource and operation in n8n. The MCP tools available to your workflow depend on your plan, profile and permissions: core tools on Free, more on Pro and Max.
+The community node connects n8n to the hosted MCP endpoint at `https://memory.studiomeyer.io/mcp-base`. Choose a resource and operation in n8n. Every operation listed below works on all plans, including Free. A key with restricted permissions only allows the operations it covers.
 
 ## Why this matters
 
 A voice agent that remembers callers across sessions. A customer support bot that knows the customer's preferences from three months ago. A personal assistant that builds a profile of you over years, not minutes. n8n is the perfect glue layer - but it lacks a real long-term memory primitive. This node fills that gap.
 
-## Dependency audit boundary
+## Dependencies
 
-The dependency check on 2026-11-01 leaves three development package findings from two upstream-pinned Zod 3 copies (`GHSA-mrhx-c7xc-m3w5`); this package's production root audit reports zero. A fresh installation that automatically resolves the unchanged `n8n-workflow: *` peer to 2.16.0 has six affected peer-package findings, including five high and one moderate. These are distinct from the development audit and are not fixed by this node's root-only overrides.
-
-The node runs inside the n8n platform and inherits its workflow/runtime dependencies. The lint update preserves the effective node rules; it does not certify an n8n installation as vulnerability-free. The upstream Zod 3 contracts are retained instead of being replaced with incompatible Zod 4 objects.
+`npm audit` reports no known vulnerabilities in this repository, checked on 2026-12-29 for runtime and development dependencies. The node runs inside n8n and uses the `n8n-workflow` package of your installation, so keep n8n itself up to date.
 
 ## Install
+
+This is an unverified community node, so it needs a self-hosted n8n. n8n Cloud only offers verified nodes.
 
 In your n8n instance: **Settings → Community Nodes → Install**
 
@@ -61,7 +61,7 @@ Enter the package name:
 n8n-nodes-studiomeyer-memory
 ```
 
-Or via npm if you self-host n8n:
+Or via npm:
 
 ```bash
 npm install n8n-nodes-studiomeyer-memory
@@ -160,18 +160,18 @@ Telegram Trigger
 
 ## Pricing
 
-StudioMeyer Memory plans: Free, Pro and Max. Team and Custom are available on request. You get core tools on Free, more on Pro and Max.
+StudioMeyer Memory plans: Free, Pro and Max. Team and Custom are available on request. Every operation of this node works on all of them. The plans differ in limits, for example in how many entities and facts you can store.
 
 Details: [plans and pricing](https://studiomeyer.io/en/services/memory#pricing). These plans apply to new subscriptions. Existing subscriptions and lifetime licenses keep their terms.
 
-All clients on one account share the default limit of 60 MCP requests per minute, including Team. Connection setup and tool discovery also count. Allow for these requests when you estimate daily usage.
+All clients on one account share a default limit of 60 MCP requests per minute. Each node operation opens its own connection and uses four requests, so plan for about 15 operations per minute.
 
 **Hosting.** The node and its tests are MIT-licensed. StudioMeyer hosts the Memory server and primary database at Hetzner in Nuremberg, Germany.
 
 ## Roadmap
 
 - **v0.1** (current, latest published v0.1.5): Memory / Entity / Session / Insight resources, API Key auth, OAuth 2.1 access token (paste a pre-issued token from a PKCE flow). The v0.1.1 - v0.1.4 patch line covers documentation hot-fixes (portal links and signup instructions) plus a robustness pass in v0.1.4 (errors carry the failing `itemIndex`, richer `continueOnFail` output, 97 unit tests). v0.1.5 updates the product and plan descriptions and switches the hosted connection to `/mcp-base`.
-- **v0.2**: AI-Agent Memory Sub-Node (drops directly into the n8n AI Agent's Memory slot, replacing Postgres / Redis / Motorhead). Dedicated n8n OAuth2 credential type with full browser-based PKCE flow. **Bundle `@modelcontextprotocol/sdk` into the published artifact** to satisfy the n8n Verified Community Nodes "Zero Runtime Dependencies" requirement (deadline was 1 May 2026 - the v0.1.x line is shipped as an Unverified community node; Verified-status submission ships with v0.2 once SDK bundling lands and is smoke-tested).
+- **v0.2**: AI-Agent Memory Sub-Node (drops directly into the n8n AI Agent's Memory slot, replacing Postgres / Redis / Motorhead). Dedicated n8n OAuth2 credential type with full browser-based PKCE flow. n8n does not currently verify nodes that act as an MCP client, so this package stays an unverified community node for self-hosted n8n.
 - **v0.3**: Streaming support for long search results, batch operations
 - **v0.4**: Workflow templates published to n8n.io marketplace
 

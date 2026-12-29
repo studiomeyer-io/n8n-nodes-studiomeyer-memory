@@ -36,6 +36,11 @@ describe('buildMcpEndpoint', () => {
 		);
 	});
 
+	it('keeps an explicit endpoint on any host', () => {
+		expect(buildMcpEndpoint('https://memory.studiomeyer.io/mcp').pathname).toBe('/mcp');
+		expect(buildMcpEndpoint('https://memory.example.com/mcp-base/').pathname).toBe('/mcp-base');
+	});
+
 	it('appends /mcp for self-hosted servers', () => {
 		expect(buildMcpEndpoint('https://memory.example.com').href).toBe(
 			'https://memory.example.com/mcp',
